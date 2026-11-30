@@ -19,7 +19,7 @@ jobs:
       actions: write
       contents: write
       pull-requests: write
-    uses: YunaBraska/YunaBraska/.github/workflows/wc_java_update_maven_wrapper.yml@c50354ba274461b06a13b961d219629d3bb57ae2
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_java_update_maven_wrapper.yml@a82a11748741ed00274ecda9f9063e071bf3914f
     with:
       dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
 
@@ -29,7 +29,7 @@ jobs:
       contents: write
       packages: read
       pull-requests: write
-    uses: YunaBraska/YunaBraska/.github/workflows/wc_java_update_upstream.yml@c50354ba274461b06a13b961d219629d3bb57ae2
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_java_update_upstream.yml@a82a11748741ed00274ecda9f9063e071bf3914f
     with:
       upstream_repository: nats-io/nats-server
       upstream_property: nats-server.version
