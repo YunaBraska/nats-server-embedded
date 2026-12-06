@@ -49,6 +49,11 @@
     "sourceType" : "berlin.yuna.natsserver.config.NatsConfig",
     "defaultValue" : false
   }, {
+    "name" : "nats.server.test_reload",
+    "type" : "java.nio.file.Path",
+    "description" : "With -t, test whether this configuration file can be reloaded",
+    "sourceType" : "berlin.yuna.natsserver.config.NatsConfig"
+  }, {
     "name" : "nats.server.signal",
     "type" : "java.lang.String",
     "description" : "Send signal to nats-server process (ldm, stop, quit, term, reopen, reload)\n <pid> can be either a PID (e.g. 1) or the path to a PID file\n (e.g. /var/run/nats-server.pid) e.g. stop=pid",
@@ -273,7 +278,7 @@
     "type" : "java.lang.String",
     "description" : "Overwrites Nats server version on path",
     "sourceType" : "berlin.yuna.natsserver.config.NatsConfig",
-    "defaultValue" : "v2.15.1"
+    "defaultValue" : "v2.15.3"
   }, {
     "name" : "nats.server.nats_download_url",
     "type" : "java.net.URL",
