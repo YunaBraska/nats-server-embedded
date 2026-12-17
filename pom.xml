@@ -182,6 +182,10 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${maven-surefire-plugin.version}</version>
                 <configuration>
+                    <systemPropertyVariables>
+                        <NATS_PID>target/nats-%PORT%.pid</NATS_PID>
+                        <NATS_BINARY_PATH>.cache/test-downloads/nats-server-%NATS_VERSION%-%NATS_SYSTEM%.exe</NATS_BINARY_PATH>
+                    </systemPropertyVariables>
                     <includes>
                         <include>**/*Test.java</include>
                     </includes>
