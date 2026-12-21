@@ -4,10 +4,7 @@ on:
   pull_request:
     branches:
       - main
-    types:
-      - opened
-      - synchronize
-      - reopened
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
   workflow_dispatch:
     inputs:
       ref:
@@ -20,14 +17,21 @@ permissions: {}
 
 concurrency:
   group: build-pr-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
+  draft:
+    if: github.event.pull_request.draft
+    permissions:
+      contents: read
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_draft.yml@32f5eb60a4b7abea42365cb657bbac638c5df0c9
+
   build:
+    if: github.event.pull_request.draft != true
     permissions:
       contents: read
       packages: read
-    uses: YunaBraska/YunaBraska/.github/workflows/wc_java_build_common.yml@62da7367019022e096398b844d1f0af4f2921fd3
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_java_build_common.yml@32f5eb60a4b7abea42365cb657bbac638c5df0c9
     with:
       download_cache_key: nats-server
       ref: ${{ github.event.inputs.ref || github.sha }}

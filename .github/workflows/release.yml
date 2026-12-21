@@ -27,7 +27,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    uses: YunaBraska/YunaBraska/.github/workflows/wc_java_release.yml@62da7367019022e096398b844d1f0af4f2921fd3
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_java_release.yml@32f5eb60a4b7abea42365cb657bbac638c5df0c9
     with:
       download_cache_key: nats-server
       stable_release: true
@@ -44,7 +44,7 @@ jobs:
       contents: read
       deployments: write
       packages: read
-    uses: YunaBraska/YunaBraska/.github/workflows/wc_java_publish_central.yml@62da7367019022e096398b844d1f0af4f2921fd3
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_java_publish_central.yml@32f5eb60a4b7abea42365cb657bbac638c5df0c9
     secrets:
       CENTRAL_USER: ${{ secrets.CENTRAL_USER }}
       CENTRAL_PASS: ${{ secrets.CENTRAL_PASS }}
@@ -60,7 +60,7 @@ jobs:
       contents: read
       deployments: write
       packages: write
-    uses: YunaBraska/YunaBraska/.github/workflows/wc_java_publish_github_packages.yml@62da7367019022e096398b844d1f0af4f2921fd3
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_java_publish_github_packages.yml@32f5eb60a4b7abea42365cb657bbac638c5df0c9
 
   github:
     needs:
@@ -71,7 +71,7 @@ jobs:
     permissions:
       actions: read
       contents: write
-    uses: YunaBraska/YunaBraska/.github/workflows/wc_java_create_github_release.yml@62da7367019022e096398b844d1f0af4f2921fd3
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_java_create_github_release.yml@32f5eb60a4b7abea42365cb657bbac638c5df0c9
     with:
       commit_sha: ${{ needs.release.outputs.commit_sha }}
       version: ${{ needs.release.outputs.version }}
