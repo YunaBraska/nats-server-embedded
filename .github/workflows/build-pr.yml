@@ -24,14 +24,14 @@ jobs:
     if: github.event.pull_request.draft
     permissions:
       contents: read
-    uses: YunaBraska/YunaBraska/.github/workflows/wc_draft.yml@809f2087f7145159a227ed5490b71bc7f41dd0e9
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_draft.yml@7837641843ff0ccbc8e3524e68540a3e9dc30b6b
 
   build:
     if: github.event.pull_request.draft != true
     permissions:
       contents: read
       packages: read
-    uses: YunaBraska/YunaBraska/.github/workflows/wc_java_build_common.yml@809f2087f7145159a227ed5490b71bc7f41dd0e9
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_java_build_common.yml@7837641843ff0ccbc8e3524e68540a3e9dc30b6b
     with:
       download_cache_key: nats-server
       ref: ${{ github.event.inputs.ref || github.sha }}

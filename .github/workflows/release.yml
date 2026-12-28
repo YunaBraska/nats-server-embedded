@@ -25,7 +25,7 @@ permissions: {}
 jobs:
   delivery:
     permissions: {actions: read, contents: write, deployments: write, packages: write}
-    uses: YunaBraska/YunaBraska/.github/workflows/wc_java_delivery.yml@ef6a515de7495f4026a95ad52f01244eff3e36d7
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_java_delivery.yml@7837641843ff0ccbc8e3524e68540a3e9dc30b6b
     with:
       download_cache_key: nats-server
       upstream_repository: nats-io/nats-server

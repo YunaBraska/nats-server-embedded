@@ -26,7 +26,7 @@ concurrency:
 jobs:
   build:
     permissions: {contents: read, packages: read}
-    uses: YunaBraska/YunaBraska/.github/workflows/wc_java_release.yml@809f2087f7145159a227ed5490b71bc7f41dd0e9
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_java_release.yml@7837641843ff0ccbc8e3524e68540a3e9dc30b6b
     with:
       download_cache_key: nats-server
       upstream_repository: nats-io/nats-server
@@ -35,7 +35,7 @@ jobs:
     needs: build
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && endsWith(needs.build.outputs.version, '-SNAPSHOT')
     permissions: {actions: read, contents: read, deployments: write, packages: write}
-    uses: YunaBraska/YunaBraska/.github/workflows/wc_java_publish.yml@809f2087f7145159a227ed5490b71bc7f41dd0e9
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_java_publish.yml@7837641843ff0ccbc8e3524e68540a3e9dc30b6b
     with:
       version: ${{ needs.build.outputs.version }}
       maven_central: ${{ github.event_name != 'workflow_dispatch' || inputs.maven_central }}
